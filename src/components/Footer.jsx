@@ -142,7 +142,7 @@ export default function Footer() {
                 </span>
               </div>
               <p className="footer-committee-desc">
-                Department of Computer Science &amp; Engineering, Bansal Institute of Science &amp; Technology,<br />
+                Bansal Institute of Science &amp; Technology,<br />
                 Kokta, Anand Nagar, Bhopal
               </p>
             </div>
