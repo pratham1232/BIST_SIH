@@ -31,7 +31,6 @@ const rules = [
     description: 'All prototype coding and physical circuit assembly must happen during the hackathon. Pre-existing full solutions are strictly prohibited.',
     tag: 'Integrity',
   },
-
   {
     icon: Ban,
     title: 'Plagiarism Policy',
@@ -42,59 +41,51 @@ const rules = [
 
 export default function Rules() {
   return (
-    <section id="rules" className="section-padding relative">
-      <div className="container-custom">
+    <section id="rules" className="rules-section">
+      <div className="rules-container">
         {/* Header */}
-        <div className="w-full flex flex-col items-center justify-center text-center mb-16" data-aos="fade-up">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-bist-royal/10 border border-bist-royal/20 text-bist-royal text-xs font-semibold uppercase tracking-widest mb-3">
+        <div className="rules-header" data-aos="fade-up">
+          <div className="rules-badge">
             <span>Official Criteria</span>
           </div>
-          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold mt-2 mb-4 text-text-primary text-center w-full">
+          <h2 className="rules-title">
             Rules &amp; <span className="gradient-text-blue">Eligibility</span>
           </h2>
-          <p className="text-text-secondary max-w-xl mx-auto text-sm sm:text-base text-center">
+          <p className="rules-description">
             Please ensure your team strictly adheres to Smart India Hackathon guidelines and BIST internal qualification standards.
           </p>
         </div>
 
         {/* Rules Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 w-full max-w-6xl mx-auto">
+        <div className="rules-grid">
           {rules.map((rule, i) => (
             <div
               key={i}
-              className="glass rounded-2xl p-5 card-hover flex flex-col items-center justify-between text-center border border-white/5 hover:border-bist-royal/30 transition-all"
+              className="rule-card"
               data-aos="fade-up"
               data-aos-delay={(i % 4) * 60}
             >
-              <div className="flex flex-col items-center w-full">
-                <div className="flex items-center justify-between w-full gap-2 mb-3">
-                  <div className="w-10 h-10 rounded-xl bg-bist-royal/15 flex items-center justify-center shrink-0">
-                    <rule.icon className="w-5 h-5 text-bist-royal" />
-                  </div>
-                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-dark-900 text-bist-gold border border-bist-gold/20">
-                    {rule.tag}
-                  </span>
+              <div className="rule-card-header">
+                <div className="rule-icon-box">
+                  <rule.icon style={{ width: 20, height: 20 }} />
                 </div>
-                <h3 className="font-display text-sm md:text-base font-bold text-text-primary mb-2 leading-tight text-center">
-                  {rule.title}
-                </h3>
-                <p className="text-xs text-text-secondary leading-relaxed text-center">
-                  {rule.description}
-                </p>
+                <span className="rule-tag">{rule.tag}</span>
               </div>
+              <h3 className="rule-title">{rule.title}</h3>
+              <p className="rule-text">{rule.description}</p>
             </div>
           ))}
         </div>
 
         {/* Guidelines Callout */}
-        <div className="mt-10 text-center" data-aos="fade-up">
+        <div className="rules-callout" data-aos="fade-up">
           <a
             href="https://sih.gov.in/letters/2026/SIH%202026%20Guidelines.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-bist-gold hover:text-bist-gold-light hover:underline"
+            className="rules-download-btn"
           >
-            Download complete SIH 2026 Guidelines PDF <ExternalLink className="w-4 h-4" />
+            Download complete SIH 2026 Guidelines PDF <ExternalLink style={{ width: 16, height: 16 }} />
           </a>
         </div>
       </div>

@@ -5,18 +5,11 @@ const GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSey63JyOLQn1SF
 
 function CountdownUnit({ value, label }) {
   return (
-    <div className="flex flex-col items-center">
-      <div className="relative">
-        <div className="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 rounded-xl bg-dark-700/80 border border-white/5 flex items-center justify-center backdrop-blur-sm shadow-md">
-          <span className="font-display text-2xl sm:text-3xl md:text-4xl font-bold gradient-text stat-number">
-            {String(value).padStart(2, '0')}
-          </span>
-        </div>
-        <div className="absolute -inset-[1px] rounded-xl bg-gradient-to-b from-bist-gold/30 to-transparent pointer-events-none" />
-      </div>
-      <span className="mt-2 text-xs sm:text-sm font-medium text-text-muted uppercase tracking-wider">
-        {label}
+    <div className="hero-countdown-item">
+      <span className="hero-countdown-number">
+        {String(value).padStart(2, '0')}
       </span>
+      <span className="hero-countdown-label">{label}</span>
     </div>
   );
 }
@@ -24,14 +17,14 @@ function CountdownUnit({ value, label }) {
 // Floating particles
 function Particles() {
   const particles = useMemo(() =>
-    Array.from({ length: 30 }, (_, i) => ({
+    Array.from({ length: 25 }, (_, i) => ({
       id: i,
       left: `${Math.random() * 100}%`,
-      size: Math.random() * 3 + 1,
-      duration: Math.random() * 15 + 10,
-      delay: Math.random() * 10,
-      opacity: Math.random() * 0.3 + 0.1,
-      color: i % 3 === 0 ? 'bg-bist-gold' : i % 3 === 1 ? 'bg-bist-royal' : 'bg-bist-navy-light',
+      size: Math.random() * 2 + 1,
+      duration: Math.random() * 12 + 8,
+      delay: Math.random() * 8,
+      opacity: Math.random() * 0.2 + 0.05,
+      color: i % 3 === 0 ? 'bg-bist-gold' : i % 3 === 1 ? 'bg-bist-royal' : 'bg-white',
     }))
   , []);
 
@@ -56,9 +49,7 @@ function Particles() {
 }
 
 export default function Hero() {
-  // Target date: Registration Deadline 29th August 2026
   const targetDate = new Date('2026-08-29T23:59:59+05:30');
-
   const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
 
   useEffect(() => {
@@ -84,84 +75,90 @@ export default function Hero() {
   };
 
   return (
-    <section id="hero" className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden pt-28 sm:pt-32 pb-16">
+    <section id="hero" className="hero-section">
       {/* Background layers */}
       <div className="hero-gradient" />
-      <div className="absolute inset-0 grid-pattern opacity-40" />
+      <div className="absolute inset-0 grid-pattern" style={{ opacity: 0.3 }} />
       <Particles />
 
       {/* Radial vignette */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,var(--color-dark-900)_70%)]" />
+      <div style={{
+        position: 'absolute', inset: 0,
+        background: 'radial-gradient(ellipse at center, transparent 20%, var(--color-surface-body) 80%)',
+        pointerEvents: 'none'
+      }} />
 
       {/* Content */}
-      <div className="relative z-10 text-center container-custom !max-w-5xl" data-aos="fade-up">
-        {/* Badges / Pill Tags */}
-        <div className="flex flex-wrap items-center justify-center gap-2.5 mb-6">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-dark-800/90 border border-bist-gold/30 backdrop-blur-sm text-xs font-semibold text-text-secondary shadow-md">
-            <Calendar className="w-3.5 h-3.5 text-bist-gold" />
-            <span>10th – 15th September 2026</span>
+      <div className="hero-content" data-aos="fade-up">
+        {/* Badges */}
+        <div className="hero-badges">
+          <div className="hero-badge">
+            <Calendar style={{ width: 14, height: 14, color: 'var(--color-bist-gold)' }} />
+            <span>10th – 15th Sept 2026</span>
           </div>
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-dark-800/90 border border-bist-royal/30 backdrop-blur-sm text-xs font-semibold text-text-secondary shadow-md">
-            <MapPin className="w-3.5 h-3.5 text-bist-royal" />
+          <div className="hero-badge">
+            <MapPin style={{ width: 14, height: 14, color: 'var(--color-bist-royal)' }} />
             <span>BIST Auditorium, Bhopal</span>
           </div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-rose-500/10 border border-rose-500/30 text-xs font-semibold text-rose-400">
-            <Clock className="w-3.5 h-3.5" />
-            <span>Last Date: 29th August 2026</span>
+          <div className="hero-badge deadline">
+            <Clock style={{ width: 14, height: 14 }} />
+            <span>Deadline: 29th Aug 2026</span>
           </div>
         </div>
 
         {/* Title */}
-        <h1 className="font-display text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tight mb-4 leading-[1.08]">
-          <span className="text-text-primary">BIST</span>{' '}
+        <h1 className="hero-title">
+          <span>BIST</span>{' '}
           <span className="gradient-text">Hackathon</span>
           <br />
-          <span className="text-text-primary text-3xl sm:text-4xl md:text-5xl lg:text-6xl">
-            2026
-          </span>
+          <span style={{ fontSize: '0.65em' }}>2026</span>
         </h1>
 
         {/* Tagline */}
-        <p className="text-base sm:text-xl md:text-2xl font-light text-text-secondary mb-3 tracking-wide" data-aos="fade-up" data-aos-delay="100">
-          Innovate<span className="mx-2 text-bist-gold">.</span>
-          Build<span className="mx-2 text-bist-gold-light">.</span>
-          Disrupt<span className="mx-2 text-bist-royal">.</span>
+        <p className="hero-subtitle" style={{ fontSize: '1.25rem', fontWeight: 300, letterSpacing: '0.03em' }}>
+          Innovate<span style={{ margin: '0 0.5rem', color: 'var(--color-bist-gold)' }}>•</span>
+          Build<span style={{ margin: '0 0.5rem', color: 'var(--color-bist-gold-light)' }}>•</span>
+          Disrupt
         </p>
 
-        <p className="text-xs sm:text-sm md:text-base text-text-muted max-w-2xl mx-auto mb-8 leading-relaxed" data-aos="fade-up" data-aos-delay="150">
+        <p className="hero-subtitle">
           Official BIST Internal Campus Hackathon &amp; Qualifier for Smart India Hackathon.
-          Held live at <strong className="text-text-primary">BIST Auditorium</strong> from{' '}
-          <strong className="text-bist-gold">10th to 15th September 2026</strong>.
+          Held live at <strong style={{ color: 'var(--color-text-primary)' }}>BIST Auditorium</strong> from{' '}
+          <strong style={{ color: 'var(--color-bist-gold)' }}>10th to 15th September 2026</strong>.
         </p>
 
-        {/* Registration Deadline Countdown */}
-        <div className="mb-3" data-aos="fade-up" data-aos-delay="200">
-          <span className="text-xs uppercase tracking-widest font-bold text-bist-gold">
-            ⏳ Registration Closes In (29th August):
+        {/* Countdown Label */}
+        <div style={{ marginBottom: '1rem' }}>
+          <span className="hero-badge" style={{ backgroundColor: 'rgba(56, 189, 248, 0.1)', borderColor: 'rgba(56, 189, 248, 0.2)', color: 'var(--color-bist-gold)', fontSize: '10px', fontWeight: 700 }}>
+            ⏳ Registration Closes In:
           </span>
         </div>
 
-        <div className="flex justify-center gap-3 sm:gap-4 md:gap-6 mb-10" data-aos="fade-up" data-aos-delay="250">
+        {/* Countdown */}
+        <div className="hero-countdown" style={{ marginBottom: '3rem' }}>
           <CountdownUnit value={timeLeft.days} label="Days" />
+          <span style={{ color: 'var(--color-text-muted)', fontFamily: 'var(--font-display)', fontSize: '1.5rem', marginBottom: '1.5rem', fontWeight: 300, opacity: 0.5 }}>:</span>
           <CountdownUnit value={timeLeft.hours} label="Hours" />
+          <span style={{ color: 'var(--color-text-muted)', fontFamily: 'var(--font-display)', fontSize: '1.5rem', marginBottom: '1.5rem', fontWeight: 300, opacity: 0.5 }}>:</span>
           <CountdownUnit value={timeLeft.minutes} label="Mins" />
+          <span style={{ color: 'var(--color-text-muted)', fontFamily: 'var(--font-display)', fontSize: '1.5rem', marginBottom: '1.5rem', fontWeight: 300, opacity: 0.5 }}>:</span>
           <CountdownUnit value={timeLeft.seconds} label="Secs" />
         </div>
 
         {/* CTAs */}
-        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center" data-aos="fade-up" data-aos-delay="300">
+        <div className="hero-actions">
           <a
             href={GOOGLE_FORM_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-primary text-base sm:text-lg !py-3.5 !px-8 flex items-center justify-center gap-2 group shadow-lg shadow-bist-gold/25 hover:shadow-bist-gold/40"
+            className="hero-btn-primary"
           >
             Register on Google Form
-            <ExternalLink className="w-5 h-5 transition-transform group-hover:scale-110" />
+            <ExternalLink style={{ width: 18, height: 18, marginLeft: 8, display: 'inline' }} />
           </a>
           <button
             onClick={() => scrollTo('#themes')}
-            className="btn-secondary text-base sm:text-lg !py-3.5 !px-8"
+            className="hero-btn-secondary"
           >
             Explore 18 SIH Themes
           </button>
@@ -169,8 +166,15 @@ export default function Hero() {
       </div>
 
       {/* Scroll indicator */}
-      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 animate-bounce cursor-pointer" onClick={() => scrollTo('#about')}>
-        <ChevronDown className="w-6 h-6 text-text-muted" />
+      <div
+        style={{
+          position: 'absolute', bottom: '2rem', left: '50%', transform: 'translateX(-50%)',
+          cursor: 'pointer', opacity: 0.75, transition: 'opacity 0.3s ease'
+        }}
+        className="animate-bounce"
+        onClick={() => scrollTo('#about')}
+      >
+        <ChevronDown style={{ width: 20, height: 20, color: 'var(--color-text-muted)' }} />
       </div>
     </section>
   );

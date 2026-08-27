@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
 
@@ -10,9 +10,14 @@ import ProblemStatements from './components/ProblemStatements';
 import Rules from './components/Rules';
 import Prizes from './components/Prizes';
 import Registration from './components/Registration';
+import FAQ from './components/FAQ';
 import Footer from './components/Footer';
 
 export default function App() {
+  const [theme, setTheme] = useState(() => {
+    return localStorage.getItem('theme') || 'dark';
+  });
+
   useEffect(() => {
     AOS.init({
       duration: 800,
@@ -22,10 +27,19 @@ export default function App() {
     });
   }, []);
 
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
+
   return (
-    <div className="min-h-screen bg-dark-900 overflow-x-hidden">
-      <Navbar />
-      <main className="w-full flex flex-col items-center overflow-x-hidden">
+    <div className="min-h-screen overflow-x-hidden" style={{ backgroundColor: 'var(--color-surface-body)', color: 'var(--color-text-primary)', transition: 'background-color 0.3s ease, color 0.3s ease' }}>
+      <Navbar theme={theme} toggleTheme={toggleTheme} />
+      <main className="main-content">
         <Hero />
         <About />
         <AboutBIST />
@@ -33,6 +47,7 @@ export default function App() {
         <Rules />
         <Prizes />
         <Registration />
+        <FAQ />
       </main>
       <Footer />
     </div>
