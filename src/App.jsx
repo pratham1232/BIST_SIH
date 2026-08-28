@@ -4,6 +4,7 @@ import 'aos/dist/aos.css';
 
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import ShortlistedNotice from './components/ShortlistedNotice';
 import About from './components/About';
 import AboutBIST from './components/AboutBIST';
 import ProblemStatements from './components/ProblemStatements';
@@ -41,6 +42,7 @@ export default function App() {
       <Navbar theme={theme} toggleTheme={toggleTheme} />
       <main className="main-content">
         <Hero />
+        <ShortlistedNotice />
         <About />
         <AboutBIST />
         <ProblemStatements />
