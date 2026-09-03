@@ -3,18 +3,18 @@ import { ExternalLink, Calendar, MapPin, Clock, Users, FileText, CheckCircle2, S
 const GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSey63JyOLQn1SFFSECkeKNEw_pjKs7h2wCYiRLNEjUdUSE9iA/viewform?usp=sharing&ouid=111216304201290884074";
 
 const steps = [
-  { step: '1', text: 'Click the registration button below to open the Google Form.' },
-  { step: '2', text: 'Fill in your team details — Team name, leader info, and all 6 members.' },
+  { step: '1', text: 'Click the registration button below or scan the QR Code on the poster.' },
+  { step: '2', text: 'Fill in your team details — Team name, leader info, and all members.' },
   { step: '3', text: 'Select your preferred SIH problem statement theme (Software / Hardware).' },
-  { step: '4', text: 'Submit the form before 29th August 2026 (deadline).' },
-  { step: '5', text: 'Receive confirmation email and prepare your 5-slide Idea PPT for screening.' },
+  { step: '4', text: 'Submit before the event date — 17th September 2026.' },
+  { step: '5', text: 'Receive confirmation and prepare for the event at Visvesvaraya Auditorium.' },
 ];
 
 const keyDetails = [
-  { icon: Calendar, label: 'Event Dates', value: '10th – 15th September 2026' },
-  { icon: MapPin, label: 'Venue', value: 'BIST Auditorium, Bhopal' },
-  { icon: Clock, label: 'Registration Deadline', value: '29th August 2026', highlight: true },
-  { icon: Users, label: 'Team Size', value: '6 Members (Min. 1 Female)' },
+  { icon: Calendar, label: 'Event Dates', value: '17th & 18th September 2026' },
+  { icon: MapPin, label: 'Venue', value: 'Visvesvaraya Auditorium, BIST' },
+  { icon: Clock, label: 'Event Time', value: '9:40 AM – 5:00 PM', highlight: true },
+  { icon: Users, label: 'Eligibility', value: 'BIST Students Only (All Branches & Years)' },
   { icon: FileText, label: 'Themes Available', value: '18 Official SIH Categories' },
 ];
 

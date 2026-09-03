@@ -6,6 +6,7 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import ShortlistedNotice from './components/ShortlistedNotice';
 import About from './components/About';
+import EventPosters from './components/EventPosters';
 import AboutBIST from './components/AboutBIST';
 import ProblemStatements from './components/ProblemStatements';
 import Rules from './components/Rules';
@@ -44,6 +45,7 @@ export default function App() {
         <Hero />
         <ShortlistedNotice />
         <About />
+        <EventPosters />
         <AboutBIST />
         <ProblemStatements />
         <Rules />

@@ -3286,3 +3286,227 @@ section, footer {
   transform: translateY(-2px);
 }
 
+
+/* ── Event Posters Section ── */
+.posters-section {
+  position: relative;
+  padding: 5rem 1.5rem;
+  overflow: hidden;
+}
+
+.posters-container {
+  max-width: 72rem;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.posters-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.posters-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1rem;
+  border-radius: 9999px;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-bist-gold);
+  margin-bottom: 1rem;
+}
+
+.posters-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 800;
+  color: var(--color-text-primary);
+  margin-bottom: 0.75rem;
+  line-height: 1.2;
+}
+
+.posters-subtitle {
+  font-size: 1rem;
+  color: var(--color-text-muted);
+  max-width: 42rem;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* Posters Grid — landscape spans full row, portrait is side column on large screens */
+.posters-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+  margin-bottom: 2.5rem;
+}
+
+@media (min-width: 900px) {
+  .posters-grid {
+    grid-template-columns: 2fr 1fr;
+    align-items: start;
+  }
+}
+
+/* Card */
+.poster-card {
+  border-radius: 1.25rem;
+  overflow: hidden;
+  border: 1px solid var(--color-border-accent);
+  background: var(--color-surface-card);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.poster-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 48px rgba(56, 189, 248, 0.15);
+}
+
+.poster-card-inner {
+  position: relative;
+}
+
+.poster-tag {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 2;
+  background: rgba(10, 15, 29, 0.82);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 9999px;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--color-bist-gold);
+  letter-spacing: 0.05em;
+}
+
+.poster-img-link {
+  display: block;
+  position: relative;
+  overflow: hidden;
+}
+
+.poster-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.poster-img-link:hover .poster-img {
+  transform: scale(1.03);
+}
+
+.poster-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 40%,
+    rgba(10, 15, 29, 0.85) 100%
+  );
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 1.25rem;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.poster-img-link:hover .poster-overlay {
+  opacity: 1;
+}
+
+.poster-overlay-text {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #fff;
+  background: rgba(56, 189, 248, 0.2);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  border-radius: 9999px;
+  padding: 0.35rem 1rem;
+  letter-spacing: 0.04em;
+  backdrop-filter: blur(4px);
+}
+
+/* Info Strip */
+.posters-info-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-border-accent);
+  border-radius: 1rem;
+  padding: 1.25rem 2rem;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+}
+
+.posters-info-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 1.5rem;
+  flex: 1 1 180px;
+  min-width: 150px;
+}
+
+.posters-info-icon {
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+.posters-info-item > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.posters-info-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  margin-bottom: 0.15rem;
+}
+
+.posters-info-value {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.posters-info-divider {
+  width: 1px;
+  height: 2.5rem;
+  background: var(--color-border-accent);
+  flex-shrink: 0;
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .posters-info-divider {
+    display: block;
+  }
+}
+
+@media (max-width: 640px) {
+  .posters-info-item {
+    padding: 0.5rem 0.75rem;
+  }
+  .posters-info-strip {
+    padding: 1rem;
+  }
+}
+

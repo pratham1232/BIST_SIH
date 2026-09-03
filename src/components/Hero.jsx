@@ -49,7 +49,7 @@ function Particles() {
 }
 
 export default function Hero() {
-  const targetDate = new Date('2026-08-29T23:59:59+05:30');
+  const targetDate = new Date('2026-09-17T09:40:00+05:30');
   const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
 
   useEffect(() => {
@@ -94,15 +94,15 @@ export default function Hero() {
         <div className="hero-badges">
           <div className="hero-badge">
             <Calendar style={{ width: 14, height: 14, color: 'var(--color-bist-gold)' }} />
-            <span>10th – 15th Sept 2026</span>
+            <span>17th &amp; 18th Sept 2026</span>
           </div>
           <div className="hero-badge">
             <MapPin style={{ width: 14, height: 14, color: 'var(--color-bist-royal)' }} />
-            <span>BIST Auditorium, Bhopal</span>
+            <span>Visvesvaraya Auditorium, BIST</span>
           </div>
           <div className="hero-badge deadline">
             <Clock style={{ width: 14, height: 14 }} />
-            <span>Deadline: 29th Aug 2026</span>
+            <span>Time: 9:40 AM – 5:00 PM</span>
           </div>
         </div>
 
@@ -117,20 +117,21 @@ export default function Hero() {
         {/* Tagline */}
         <p className="hero-subtitle" style={{ fontSize: '1.25rem', fontWeight: 300, letterSpacing: '0.03em' }}>
           Innovate<span style={{ margin: '0 0.5rem', color: 'var(--color-bist-gold)' }}>•</span>
-          Build<span style={{ margin: '0 0.5rem', color: 'var(--color-bist-gold-light)' }}>•</span>
-          Disrupt
+          Collaborate<span style={{ margin: '0 0.5rem', color: 'var(--color-bist-gold-light)' }}>•</span>
+          Solve<span style={{ margin: '0 0.5rem', color: 'var(--color-bist-gold)' }}>•</span>
+          Create
         </p>
 
         <p className="hero-subtitle">
           Official BIST Internal Campus Hackathon &amp; Qualifier for Smart India Hackathon.
-          Held live at <strong style={{ color: 'var(--color-text-primary)' }}>BIST Auditorium</strong> from{' '}
-          <strong style={{ color: 'var(--color-bist-gold)' }}>10th to 15th September 2026</strong>.
+          Held live at <strong style={{ color: 'var(--color-text-primary)' }}>Visvesvaraya Auditorium, BIST</strong> on{' '}
+          <strong style={{ color: 'var(--color-bist-gold)' }}>17th &amp; 18th September 2026</strong>.
         </p>
 
         {/* Countdown Label */}
         <div style={{ marginBottom: '1rem' }}>
           <span className="hero-badge" style={{ backgroundColor: 'rgba(56, 189, 248, 0.1)', borderColor: 'rgba(56, 189, 248, 0.2)', color: 'var(--color-bist-gold)', fontSize: '10px', fontWeight: 700 }}>
-            ⏳ Registration Closes In:
+            ⏳ Event Starts In:
           </span>
         </div>
 
